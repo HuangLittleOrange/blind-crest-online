@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="theme-color" content="#0b0d10">
+  <title>Blind Crest</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath fill='%23e8ff46' d='M19 6h10L15 42H5zM34 6h10L30 42H20z'/%3E%3C/svg%3E">
+  <script type="module" crossorigin src="/blind-crest-online/assets/index-DmDaVKsg.js"></script>
+  <link rel="stylesheet" crossorigin href="/blind-crest-online/assets/index-HV45Qfle.css">
+</head>
+<body>
+  <canvas id="game" data-i18n-aria="canvas.aria" aria-label="Blind Crest. Race three riders. Enter to start, B to practice the bend. Hold W for throttle, S for brakes, A and D to steer, Q and E for fine adjustments. H toggles the race HUD. R restarts and Escape pauses."></canvas>
+  <section id="load"><div><span class="flag"></span>BLIND CREST</div><progress max="100" value="0"></progress><small></small></section>
+  <div id="intro" hidden>
+    <div class="event">
+      <div class="details"><span data-i18n="intro.distance">1.87 km</span> <i></i> <span data-i18n="intro.start">Rolling start</span> <i></i> <span data-i18n="intro.riders">4 riders</span></div>
+      <div id="wordmark"><span class="flag"></span>BLIND CREST</div>
+    </div>
+    <div class="start">
+      <div class="actions">
+        <button id="practice" class="secondary"><kbd>B</kbd> <span data-i18n="practice">Practice bend</span></button>
+        <button id="online" class="secondary" disabled>Play online</button>
+        <button id="launch"><span data-i18n="race.start">Start race</span> <svg width="24" height="20" viewBox="0 0 24 20" aria-hidden="true"><path d="M2 2h6l6 8-6 8H2l6-8zm10 0h6l6 8-6 8h-6l6-8z" fill="currentColor"/></svg></button>
+      </div>
+      <div class="keys"><span><kbd>W</kbd> <span data-i18n="key.throttle">Throttle</span></span><span><kbd>S</kbd> <span data-i18n="key.brake">Brake</span></span><span><kbd>A</kbd><kbd>D</kbd> <span data-i18n="key.steer">Steer</span></span><span><kbd>Q</kbd><kbd>E</kbd> <span data-i18n="key.fine">Fine steer</span></span></div>
+      <div class="pad-keys"><span data-i18n="pad.gas">RT Gas</span> &nbsp; <span data-i18n="pad.brake">LT Brake</span> &nbsp; <span data-i18n="pad.steer">Left stick Steer</span></div>
+    </div>
+  </div>
+  <div id="countdown" hidden>
+    <div class="signal">
+      <div class="lights" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div id="count" role="status"></div>
+    </div>
+    <div class="throttle"><span class="throttle-hold" data-i18n="throttle.hold">Hold</span> <kbd>W</kbd><b data-i18n="throttle.gas">Gas</b><span class="pad" data-i18n="throttle.pad">RT</span> <span class="throttle-after" data-i18n="throttle.after">for throttle</span></div>
+  </div>
+  <div id="hud" role="group" data-i18n-aria="hud.aria" aria-label="Race HUD">
+    <div class="position">
+      <div class="rank" data-i18n-aria="hud.position" aria-label="Position"><strong class="place"></strong><span class="total"></span></div>
+      <div class="split"><span class="target"></span><span><b class="interval"></b> <span data-i18n="hud.seconds">s</span></span></div>
+    </div>
+    <div class="clock" role="timer" data-i18n-aria="hud.elapsed" aria-label="Elapsed time">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
+        <circle cx="12" cy="14" r="8.5"/><path d="M8.5 1.5h7M12 2v3M18 7.5l2.5-2.6M12 14l3.8-4.4"/>
+      </svg>
+      <span class="seconds"></span><span class="fraction"></span>
+    </div>
+    <div class="alongside left" role="img" data-i18n-aria="hud.left" aria-label="Rider alongside on the left"></div>
+    <div class="alongside right" role="img" data-i18n-aria="hud.right" aria-label="Rider alongside on the right"></div>
+  </div>
+  <div id="coach" hidden><strong data-i18n="coach.title">Practice</strong><span></span></div>
+  <div id="touch"><button data-control="left" data-i18n-aria="touch.left" aria-label="Lean left">‹</button><button data-control="right" data-i18n-aria="touch.right" aria-label="Lean right">›</button><button data-control="brake" data-i18n="touch.brake">Brake</button><button data-control="gas" data-i18n="touch.gas">Gas</button></div>
+  <button id="pause" data-i18n-aria="pause" aria-label="Pause race">Ⅱ</button>
+  <label class="lang" for="lang"><span class="sr-only" data-i18n="language">Language</span><select id="lang" data-i18n-aria="language" aria-label="Language"></select></label>
+  <section id="result" hidden>
+    <div><small><span class="flag"></span><span id="event-name">BLIND CREST</span></small>
+    <h1></h1><p></p>
+    <ol id="standings" data-i18n-aria="standings.aria" aria-label="Finish order" hidden></ol>
+    <div id="record"></div><div id="telemetry"></div>
+    <div class="actions"><button id="next"></button><button id="alternate" class="secondary"><kbd></kbd><span></span></button></div></div>
+  </section>
+  <div id="online-hud" hidden>
+    <div class="online-head">
+      <span class="online-room"></span>
+      <span class="online-rank"></span>
+      <span class="online-note" role="status"></span>
+      <button id="online-open" type="button" data-i18n="online.openRoom">Room</button>
+    </div>
+    <div class="online-rows">
+      <div class="online-row" data-self>
+        <span class="online-name"></span>
+        <span class="online-track"><i></i></span>
+        <b class="online-value"></b>
+      </div>
+      <div class="online-row" data-rival>
+        <span class="online-name"></span>
+        <span class="online-track"><i></i></span>
+        <b class="online-value"></b>
+      </div>
+    </div>
+  </div>
+  <button id="hud-toggle" aria-keyshortcuts="H" data-i18n-aria="hud.aria" aria-label="Race HUD" aria-pressed="true"><kbd>H</kbd> HUD <span></span></button>
+</body>
+</html>
